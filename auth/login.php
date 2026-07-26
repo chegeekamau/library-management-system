@@ -2,7 +2,7 @@
 
 session_start();
 
-include("includes/db.php");
+include("../includes/db.php");
 
 $error = "";
 
@@ -58,7 +58,7 @@ if (isset($_POST['login'])) {
         Library Management System - Login
     </title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 
 </head>
 
@@ -105,7 +105,7 @@ if (isset($_POST['login'])) {
 
     <p>
         Don't have an account?
-        <a href="register.php">
+        <a href="../assets/css/register.php">
             Register here
         </a>
     </p>
