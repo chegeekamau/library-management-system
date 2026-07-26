@@ -1,20 +1,8 @@
 <?php
 
-session_start();
+require_once "../includes/auth.php";
 
-include("includes/db.php");
-
-if (!isset($_SESSION['username'])) {
-
-    header("Location: login.php");
-
-    exit();
-
-}
-
-$username = $_SESSION['username'];
-
-$role = $_SESSION['role'];
+requireAdmin();
 
 ?>
 
@@ -23,92 +11,30 @@ $role = $_SESSION['role'];
 
 <head>
 
-    <title>
-        Library Dashboard
-    </title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>Admin Dashboard</title>
 
 </head>
 
 <body>
 
-<div class="dashboard">
+<h1>
+    Admin Dashboard
+</h1>
 
-    <h1>
-        Library Management System
-    </h1>
+<p>
+    Welcome,
+    <?php echo $_SESSION['username']; ?>!
+</p>
 
-    <h2>
-        Welcome, <?php echo $username; ?>!
-    </h2>
+<a href="add_book.php">
+    Add New Book
+</a>
 
-    <p>
-        Your role:
-        <strong>
-            <?php echo strtoupper($role); ?>
-        </strong>
-    </p>
+<br><br>
 
-    <?php if ($role == 'admin'): ?>
-
-        <h3>
-            Admin Panel
-        </h3>
-
-        <a href="add_book.php">
-            Add Book
-        </a>
-
-        <br><br>
-
-        <a href="edit_book.php">
-            Edit Book
-        </a>
-
-        <br><br>
-
-        <a href="delete_book.php">
-            Delete Book
-        </a>
-
-        <br><br>
-
-        <a href="view_book.php">
-            View Books
-        </a>
-
-    <?php else: ?>
-
-        <h3>
-            Member Panel
-        </h3>
-
-        <a href="view_book.php">
-            View Books
-        </a>
-
-        <br><br>
-
-        <a href="borrow_book.php">
-            Borrow Book
-        </a>
-
-        <br><br>
-
-        <a href="return_book.php">
-            Return Book
-        </a>
-
-    <?php endif; ?>
-
-    <br><br>
-
-    <a href="logout.php">
-        Logout
-    </a>
-
-</div>
+<a href="../auth/logout.php">
+    Logout
+</a>
 
 </body>
 
