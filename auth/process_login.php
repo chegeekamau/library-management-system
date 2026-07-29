@@ -42,17 +42,21 @@ if (mysqli_num_rows($result) == 1) {
 
         $_SESSION['role'] = $user['role'];
 
-        if ($user['role'] === 'admin') {
+    if ($user['role'] === 'admin') {
 
             header("Location: ../admin/dashboard.php");
 
-        } else {
+    } elseif ($user['role'] === 'member') {
 
-            header("Location: ../index.php");
+            header("Location: ../Member/dashboard.php");
 
-        }
+    } else {
 
-        exit();
+         die("Unknown user role.");
+
+    }
+
+   exit();
 
     } else {
 
