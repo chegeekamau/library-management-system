@@ -33,11 +33,23 @@ include('../includes/db.php');
 <div class="card">
 
 <?php
-if (isset($_GET['success']) && $_GET['success'] == "added") {
-    echo "<div class='success-message'>✅ Book added successfully!</div>";
-}
-?>
 
+if (isset($_GET['success'])) {
+
+    if ($_GET['success'] == "added") {
+        echo "<div class='success-message'>✅ Book added successfully!</div>";
+    }
+
+    if ($_GET['success'] == "deleted") {
+        echo "<div class='success-message'>🗑️ Book deleted successfully!</div>";
+    }
+}
+
+if (isset($_GET['error']) && $_GET['error'] == "borrowed") {
+    echo "<div class='error-message'>❌ You cannot delete this book because it is currently borrowed.</div>";
+}
+
+?>
 <h1>Manage Books</h1>
 
 <table>
