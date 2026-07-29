@@ -94,7 +94,11 @@ requireAdmin();
 <a href="dashboard.php">
     Back to Dashboard
 </a>
+<br><br>
 
+<a href="manage_book.php">
+    View Books
+</a>
 </body>
 
 </html>
