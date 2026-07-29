@@ -84,11 +84,11 @@ $result = mysqli_query($conn, $sql);
 
                     <td><?php echo $row['isbn']; ?></td>
 
-                    <td><?php echo $row['copies']; ?></td>
+                    <td><?php echo $row['number_of_copies']; ?></td>
 
                     <td>
 
-                        <?php if($row['copies'] > 0) { ?>
+                        <?php if($row['number_of_copies'] > 0) { ?>
 
                             <form action="process_borrow.php" method="POST">
 
