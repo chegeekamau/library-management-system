@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               WHERE id=$id";
 
     if (mysqli_query($conn, $query)) {
-        header("Location: manage_books.php");
+        header("Location: manage_book.php");
         exit();
     } else {
         echo "Error: " . mysqli_error($conn);
