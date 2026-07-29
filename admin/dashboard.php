@@ -2,7 +2,7 @@
 
 require_once "../includes/auth.php";
 
-//requireAdmin();
+requireAdmin();
 
 ?>
 
@@ -28,7 +28,7 @@ require_once "../includes/auth.php";
 
 <a href="add_book.php">
     Add New Book
-</a>
+</a>git
 
 <br><br>
 
@@ -38,4 +38,4 @@ require_once "../includes/auth.php";
 
 </body>
 
-</html>
+</html>~~~~
