@@ -47,6 +47,6 @@ if (!mysqli_query($conn, $updateBook)) {
 }
 
 // Redirect back
-header("Location: returnbook.php?success=returned");
+header("Location: borrowed_books.php?success=returned");
 exit();
 ?>

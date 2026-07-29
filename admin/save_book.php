@@ -48,7 +48,8 @@ $check_result = mysqli_stmt_get_result(
 
 if (mysqli_num_rows($check_result) > 0) {
 
-    die("A book with this ISBN already exists.");
+    header("Location: add_book.php?error=isbn");
+    exit();
 
 }
 
@@ -72,19 +73,8 @@ mysqli_stmt_bind_param(
 
 if (mysqli_stmt_execute($stmt)) {
 
-    echo "Book added successfully!";
-
-    echo "<br><br>";
-
-    echo "<a href='add_book.php'>";
-    echo "Add another book";
-    echo "</a>";
-
-    echo "<br><br>";
-
-    echo "<a href='dashboard.php'>";
-    echo "Back to dashboard";
-    echo "</a>";
+   header("Location: manage_book.php?success=added");
+exit();
 
 } else {
 

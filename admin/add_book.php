@@ -13,13 +13,38 @@ requireAdmin();
 
     <title>Add Book</title>
 
+    <link rel="stylesheet" href="../assets/css/style.css">
+
 </head>
 
 <body>
 
-<h2>
-    Add New Book
-</h2>
+<div class="sidebar">
+
+<h2>📚 Library</h2>
+
+<a href="dashboard.php">🏠 Dashboard</a>
+
+<a href="add_book.php">➕ Add Book</a>
+
+<a href="manage_book.php">📖 Manage Books</a>
+
+<a href="../auth/logout.php">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="card">
+
+
+<?php
+if (isset($_GET['error']) && $_GET['error'] == "isbn") {
+    echo "<div class='error-message'>❌ A book with this ISBN already exists.</div>";
+}
+?>
+
+<h1>Add New Book</h1>
 
 <form
     method="POST"
@@ -91,14 +116,13 @@ requireAdmin();
 
 <br>
 
-<a href="dashboard.php">
-    Back to Dashboard
-</a>
-<br><br>
 
-<a href="manage_book.php">
-    View Books
-</a>
+
+
+</div>
+
+</div>
+
 </body>
 
 </html>

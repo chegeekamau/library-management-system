@@ -16,31 +16,43 @@ if ($_SESSION['role'] != "member") {
 
 <head>
     <title>Member Dashboard</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
 </head>
 
 <body>
 
-<h2>Welcome, <?php echo $_SESSION['username']; ?></h2>
+<div class="sidebar">
 
-<p>Member Dashboard</p>
+    <h2>📚 Library</h2>
 
-<hr>
+    <a href="dashboard.php">🏠 Dashboard</a>
 
-<ul>
+    <a href="view_book.php">📖 Available Books</a>
 
-    <li>
-        <a href="view_book.php">View Available Books</a>
-    </li>
+    <a href="borrowed_books.php">📚 My Borrowed Books</a>
 
-    <li>
-        <a href="borrowed_books.php">My Borrowed Books</a>
-    </li>
+    <a href="../auth/logout.php">🚪 Logout</a>
 
-    <li>
-        <a href="../logout.php">Logout</a>
-    </li>
+</div>
 
-</ul>
+
+<div class="main">
+
+    <h1>Member Dashboard</h1>
+
+    <h2>Welcome, <?php echo $_SESSION['username']; ?> 👋</h2>
+
+    <p>
+        Browse available books, borrow books and manage your reading history.
+    </p>
+
+    
+
+    </div>
+
+</div>
 
 </body>
 </html>

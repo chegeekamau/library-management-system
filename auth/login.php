@@ -5,9 +5,13 @@
 
     <title>Library Management System - Login</title>
 
+    <link rel="stylesheet" href="../assets/css/style.css">
+
 </head>
 
 <body>
+
+<div class="login-box">
 
 <h2>
     Library Management System
@@ -47,6 +51,8 @@
 <a href="register.php">
     Create an account
 </a>
+
+</div>
 
 </body>
 

@@ -1,110 +1,138 @@
 <?php
 session_start();
-// Database connection
+
 include("../includes/db.php");
-
-
-
-if (isset($_GET['success']) && $_GET['success'] == "borrowed") {
-    echo "<div class='alert alert-success'>Book borrowed successfully!</div>";
-}
-
 
 // Fetch all books
 $sql = "SELECT * FROM books";
 $result = mysqli_query($conn, $sql);
-
 ?>
 
 <!DOCTYPE html>
 <html>
+
 <head>
+
     <title>View Books</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
 
 </head>
 
 <body>
 
-<h2>Available Books</h2>
+<div class="sidebar">
 
-<table>
+    <h2>📚 Library</h2>
 
-<tr>
+    <a href="dashboard.php">🏠 Dashboard</a>
 
-<th>ID</th>
-<th>Title</th>
-<th>Author</th>
-<th>ISBN</th>
-<th>Available Copies</th>
-<th>Action</th>
+    <a href="view_book.php">📖 Available Books</a>
 
-</tr>
+    <a href="borrowed_books.php">📚 My Borrowed Books</a>
 
-<?php
+    <a href="../auth/logout.php">🚪 Logout</a>
 
-while($row=mysqli_fetch_assoc($result))
-{
+</div>
 
-?>
 
-<tr>
+<div class="main">
 
-<td><?php echo $row['id']; ?></td>
+    <div class="card">
 
-<td><?php echo $row['title']; ?></td>
+        <h1>Available Books</h1>
 
-<td><?php echo $row['author']; ?></td>
+        <?php
+        if (isset($_GET['success']) && $_GET['success'] == "borrowed") {
+            echo "<p style='color:green;font-weight:bold;'>Book borrowed successfully!</p>";
+        }
+        ?>
 
-<td><?php echo $row['isbn']; ?></td>
+        <table>
 
-<td><?php echo $row['copies']; ?></td>
+            <thead>
 
-<td>
+                <tr>
 
-<?php
+                    <th>ID</th>
 
-if($row['copies']>0)
-{
+                    <th>Title</th>
 
-?>
+                    <th>Author</th>
 
-<form action="process_borrow.php" method="POST">
-    <input type="hidden" name="book_id" value="<?php echo $row['id']; ?>">
-    <button type="submit"
-        onclick="return confirm('Borrow this book?')">
-        Borrow
-    </button>
-</form>
-<?php
+                    <th>ISBN</th>
 
-}
-else{
+                    <th>Available Copies</th>
 
-?>
+                    <th>Action</th>
 
-<span class="disabled">
+                </tr>
 
-Unavailable
+            </thead>
 
-</span>
+            <tbody>
 
-<?php
+            <?php while($row = mysqli_fetch_assoc($result)) { ?>
 
-}
+                <tr>
 
-?>
+                    <td><?php echo $row['id']; ?></td>
 
-</td>
+                    <td><?php echo $row['title']; ?></td>
 
-</tr>
+                    <td><?php echo $row['author']; ?></td>
 
-<?php
+                    <td><?php echo $row['isbn']; ?></td>
 
-}
+                    <td><?php echo $row['copies']; ?></td>
 
-?>
+                    <td>
 
-</table>
+                        <?php if($row['copies'] > 0) { ?>
+
+                            <form action="process_borrow.php" method="POST">
+
+                                <input
+                                    type="hidden"
+                                    name="book_id"
+                                    value="<?php echo $row['id']; ?>"
+                                >
+
+                                <button
+                                    class="borrow"
+                                    type="submit"
+                                    onclick="return confirm('Borrow this book?')">
+
+                                    Borrow
+
+                                </button>
+
+                            </form>
+
+                        <?php } else { ?>
+
+                            <span class="disabled">
+
+                                Unavailable
+
+                            </span>
+
+                        <?php } ?>
+
+                    </td>
+
+                </tr>
+
+            <?php } ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 </body>
+
 </html>

@@ -19,6 +19,11 @@ if (!$result || mysqli_num_rows($result) == 0) {
 $book = mysqli_fetch_assoc($result);
 ?>
 
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<div class="container">
+
 <h2>Edit Book</h2>
 
 <form action="update_book.php" method="POST">
@@ -40,3 +45,4 @@ $book = mysqli_fetch_assoc($result);
     <button type="submit">Update Book</button>
 
 </form>
+</div>

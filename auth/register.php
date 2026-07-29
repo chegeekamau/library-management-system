@@ -89,9 +89,13 @@ if (isset($_POST['register'])) {
 
     <title>Register</title>
 
+    <link rel="stylesheet" href="../assets/css/style.css">
+
 </head>
 
 <body>
+
+<div class="login-box">
 
 <h2>Create Account</h2>
 
@@ -142,6 +146,8 @@ if (isset($_POST['register'])) {
 <a href="login.php">
     Already have an account? Login
 </a>
+
+</div>
 
 </body>
 
